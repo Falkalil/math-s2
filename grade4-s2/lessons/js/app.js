@@ -24,7 +24,11 @@ function route() { const h = location.hash.slice(1) || '/'; const p = h.split('/
   if (p[0] === 'tools') { main.innerHTML = ''; setHead('أدواتُ الصفّ', 'العجلة · الاختيار العشوائي · المجموعات · المؤقّت', '/'); return openTools(lastGen, true); }
   if (p[0] === 'u') return openUnit(decodeURIComponent(p[1]), p[2] || 0); if (p[0] === 'book') { if (EMBED) { toBook(p[1] || 1); history.back(); return; } return openBook(+(p[1] || 1)); } home(); }
 window.addEventListener('hashchange', route);
-const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+// في النسخةِ دونَ إنترنت تُفتحُ الدروسُ من رابطِ blob، ولا يسمحُ المتصفّحُ بتغييرِ location.hash فيه؛ فنستعملُ history.pushState
+const BLOB = location.protocol === 'blob:';
+const setH = h => { history.pushState(null, '', '#' + String(h).replace(/^#/, '')); route(); };
+if (BLOB) document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || a.target || e.ctrlKey || e.metaKey) return; e.preventDefault(); setH(a.getAttribute('href')); });
+const go = h => { if (location.hash === '#' + h) route(); else if (BLOB) setH(h); else location.hash = h; };
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); if (EMBED) toBook(g.dataset.go); else go('/book/' + g.dataset.go); } });
 
 /* ══════════ الرئيسة ══════════ */
