@@ -1,5 +1,5 @@
 // أدوات مشتركة لبناء المجسّمات
-import * as THREE from 'three';
+import * as THREE from './three.module.min.js';
 export { THREE };
 
 export function mat(color, o = {}) {

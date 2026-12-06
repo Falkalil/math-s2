@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as THREE from './three.module.min.js';
+import { OrbitControls } from './addons/controls/OrbitControls.js';
 import { BOOK, TOC, MODELS, LESSONS as LZ, toPdf, toPrinted } from './data.js';
 const LESSONS = LZ;
 import { initLessons } from './lesson.js';
